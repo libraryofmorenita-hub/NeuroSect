@@ -240,7 +240,7 @@
     <div class="hm-vr"></div>
     <div class="hm"><div class="hm-n">1000×</div><div class="hm-l">Temporal Resolution Gap</div></div>
     <div class="hm-vr"></div>
-    <div class="hm"><div class="hm-n">400 MB/s</div><div class="hm-l">Peak Throughput</div></div>
+    <div class="hm"><div class="hm-n">205–395 MB/s</div><div class="hm-l">Raw Data, Three Heads</div></div>
     <div class="hm-vr"></div>
     <div class="hm"><div class="hm-n">P(E|A,B,C)</div><div class="hm-l">Bayesian Consensus</div></div>
   </div>
@@ -338,23 +338,23 @@
 <div class="inner">
   <div class="ey ey-t">The Multi-Modal Stack</div>
   <h2>Four modalities, one coherent signal</h2>
-  <p class="lead">Each precog's head is housed inside a sealed neuro-interface helmet containing a coupling fluid — degassed, proton-poor, electrically insulating, and acoustically matched — engineered to support tFUS propagation without disturbing fMRI, EEG, or PPG signal acquisition.</p>
+  <p class="lead">Each precog's head is housed inside a sealed neuro-interface helmet filled with degassed, deionized heavy water (D₂O). It carries ultrasound almost exactly like water, gives no proton MRI signal, and insulates, so tFUS reaches the skull without disturbing fMRI, EEG, or PPG.</p>
 
   <div class="mod-grid">
     <div class="mod-card">
       <div class="mod-head"><span class="mod-name">fMRI</span><span class="mod-full">Functional Magnetic Resonance Imaging</span></div>
-      <div class="pills"><span class="pill pl">1–2 sec temporal</span><span class="pill pl">~1–2 mm spatial</span><span class="pill pl">200–400 MB/s</span></div>
-      <p>Maps neuron activation through the BOLD (Blood Oxygen Level Dependent) haemodynamic response — a millimetre-precise proxy for neural activity. Each helmet contains its own head-specific receiver coil. A single high-field magnet images all three precogs simultaneously while the proton-poor coupling fluid contributes no competing MRI signal. The shared fMRI field provides the spatial foundation that makes per-subject Signal Separation possible.</p>
+      <div class="pills"><span class="pill pl">1–2 sec temporal</span><span class="pill pl">~1–2 mm spatial</span><span class="pill pl">64–128 MB/s raw per head</span></div>
+      <p>Maps neuron activation through the BOLD (Blood Oxygen Level Dependent) haemodynamic response — a millimetre-precise proxy for neural activity. Each helmet contains its own head-specific receiver coil. Three heads cannot share one magnet's imaging volume, so each precog lies in their own scanner and the three scanners share one clock, as in hyperscanning studies. The heavy-water coupling fluid adds no competing MRI signal.</p>
     </div>
     <div class="mod-card">
       <div class="mod-head"><span class="mod-name">EEG</span><span class="mod-full">Electroencephalography</span></div>
-      <div class="pills"><span class="pill pt">~1ms temporal</span><span class="pill pt">256 channels</span><span class="pill pt">6.1 MB/s</span></div>
+      <div class="pills"><span class="pill pt">~1ms temporal</span><span class="pill pt">256 channels</span><span class="pill pt">5.1 MB/s in scanner</span></div>
       <p>Captures electrical summation of neuron firing at millisecond resolution — detecting neural dynamics as they unfold rather than their vascular aftereffect. Electrodes placed directly on the scalp inside each helmet. The coupling fluid does not interfere. Targets delta (0.5–4 Hz), theta (4–8 Hz), alpha (8–12 Hz), beta (12–30 Hz), and gamma (30–100 Hz) frequency-band signatures for temporal pattern extraction.</p>
     </div>
     <div class="mod-card">
       <div class="mod-head"><span class="mod-name">MEG</span><span class="mod-full">Magnetoencephalography</span></div>
-      <div class="pills"><span class="pill pp">~1ms temporal</span><span class="pill pp">306 channels</span><span class="pill pp">9.8 MB/s</span></div>
-      <p>Reads magnetic fields produced by neural activation currents using SQUID sensors. Magnetic fields pass through the skull without distortion — giving MEG superior spatial resolution compared to EEG while maintaining the same millisecond temporal precision. NeuroSect uses EEG and MEG together because they capture the same neural event from different physical angles. While fMRI waits on the haemodynamic response, EEG and MEG have already caught the moment a candidate future emerges.</p>
+      <div class="pills"><span class="pill pp">~1ms temporal</span><span class="pill pp">306 channels</span><span class="pill pp">1.2 MB/s · separate session</span></div>
+      <p>Reads magnetic fields produced by neural activation currents using SQUID sensors. Magnetic fields pass through the skull without distortion — giving MEG superior spatial resolution compared to EEG while maintaining the same millisecond temporal precision. MEG cannot record inside an MRI magnet: its sensors read fields about 13 orders of magnitude weaker than a 3 T field and need a magnetically shielded room. NeuroSect records MEG in separate calibration sessions, and EEG carries millisecond timing inside the scanner.</p>
     </div>
     <div class="mod-card">
       <div class="mod-head"><span class="mod-name">PPG</span><span class="mod-full">Photoplethysmography</span></div>
@@ -377,7 +377,7 @@
       <div class="tv-head"><span class="tv-n">fMRI (BOLD)</span><span class="tv-r">1–2 seconds · haemodynamic lag</span></div>
       <div class="tv-track" style="background:#fdf0f4;"><div class="tv-fill" style="width:7%;background:var(--pink);min-width:56px;"><span>Peaks 4–6s after neural event</span></div></div>
     </div>
-    <p style="margin-top:12px;font-size:12px;color:var(--muted);font-style:italic;">Fast-moving predictive activity could slip between fMRI snapshots entirely. EEG and MEG close that gap — catching the moment a candidate future emerges before the BOLD response begins.</p>
+    <p style="margin-top:12px;font-size:12px;color:var(--muted);font-style:italic;">Fast-moving predictive activity could slip between fMRI snapshots entirely. EEG closes that gap inside the scanner — catching the moment a candidate future emerges before the BOLD response begins. The 4–6 second BOLD lag is physiology; a faster scanner samples it more finely but cannot remove it.</p>
   </div>
 </div>
 </section>
@@ -396,7 +396,7 @@
       <div class="ps-n">01</div>
       <div><div class="ps-lbl">Foundation</div><div class="ps-t">Subject-Specific Calibration</div></div>
       <div class="ps-body">
-        <p>NeuroSect benefits from something no current decoder has — a lifetime of calibration data. Trained continuously from birth on spoken words, imagined stories, and everything in between. By operational maturity, individual decoders map each precog's neural signatures with precision far exceeding what a single session could achieve. Current semantic decoders require approximately 16 hours of individual training data per subject (Tang et al., 2023). A near-future medical protocol using spoken word decoding and passive resting state fingerprinting could compress this to under 15 minutes.</p>
+        <p>NeuroSect benefits from something no current decoder has — a lifetime of calibration data. Trained continuously from birth on spoken words, imagined stories, and everything in between. By operational maturity, individual decoders map each precog's neural signatures with precision far exceeding what a single session could achieve. Current semantic decoders require approximately 16 hours of individual training data per subject (Tang et al., 2023). Shared-subject models already cut new-subject training to about one hour, for language (Tang &amp; Huth, 2025) and for images (MindEye2, 2024). A near-future clinical protocol aims lower still.</p>
         <div class="ps-tags"><span class="ps-tag">Per-subject neural fingerprinting</span><span class="ps-tag">Semantic decoder training</span><span class="ps-tag">Lifetime calibration</span></div>
       </div>
     </div>
@@ -428,7 +428,7 @@
       <div class="ps-n">05</div>
       <div><div class="ps-lbl">Stage 4</div><div class="ps-t">Consensus Engine</div></div>
       <div class="ps-body">
-        <p>Every candidate future passes through here before a frame of video is rendered. Three layers: neural feature extraction translates decoded outputs into comparable data structures; the quantum probability calculator maintains a library of all candidate futures and assigns probability amplitudes using Alice's neural state vector as the primary reference; the Bayesian consensus engine cross-references amplitudes against agreement across all three streams. Scientists receive the highest-probability candidate for video reconstruction plus a ranked text feed of the top fifteen alternative futures — similar outcomes with small detail differences, and futures that diverge entirely — preserving full probability landscape visibility.</p>
+        <p>Every candidate future passes through here before a frame of video is rendered. Three layers: neural feature extraction translates decoded outputs into comparable data structures; the quantum probability calculator maintains a library of all candidate futures and assigns probability amplitudes using Alice's neural state vector as the primary reference; the Bayesian consensus engine cross-references amplitudes against agreement across all three streams. The math is one matrix-vector product: scoring 1,000 candidate events takes under a millisecond on a laptop, so no quantum hardware is needed. Scientists receive the highest-probability candidate for video reconstruction plus a ranked text feed of the top fifteen alternative futures — similar outcomes with small detail differences, and futures that diverge entirely — preserving full probability landscape visibility.</p>
         <div class="ps-tags"><span class="ps-tag">Quantum probability amplitudes</span><span class="ps-tag">Bayesian P(E|A,B,C)</span><span class="ps-tag">Minority report flagging</span><span class="ps-tag">Top-15 ranked output</span></div>
       </div>
     </div>
@@ -507,13 +507,13 @@ sequenceDiagram
 <div class="inner">
   <div class="ey ey-t">Signal Integrity</div>
   <h2>The engineering constraints</h2>
-  <p class="lead">NeuroSect's signal integrity challenges are among the hardest in applied physics — extracting meaningful information from femtotesla-scale fields in a hospital EMI environment while sustaining 400 MB/s of raw data throughput across four asynchronous modalities.</p>
+  <p class="lead">NeuroSect's signal integrity challenges are among the hardest in applied physics — extracting meaningful information from femtotesla-scale fields in a hospital EMI environment while sustaining 205–395 MB/s of raw data from three scanners. Reconstruction at the scanner brings that to 7–12 MB/s, and the decoders send on less than 0.1 MB/s.</p>
 
   <div class="sig-grid">
     <div class="sig-card">
       <div class="sig-v">10⁻¹³</div>
       <div class="sig-u">Tesla · Brain Magnetic Field</div>
-      <p>MEG detects at the femtotesla scale — requiring SQUID sensors and full magnetic shielding. The neuro-interface helmet's coupling fluid is specifically engineered to improve ultrasound propagation without adding competing magnetic signal.</p>
+      <p>MEG detects at the femtotesla scale — requiring SQUID sensors and full magnetic shielding. That shielding cannot coexist with an MRI magnet, so MEG runs in its own sessions. The only combined MEG-MRI systems use ultra-low-field MRI, far too weak for BOLD fMRI.</p>
     </div>
     <div class="sig-card">
       <div class="sig-v">~1 μV</div>
@@ -574,12 +574,13 @@ sequenceDiagram
       <div class="fi"><div class="fid fdy"></div>Stable Diffusion already reconstructs visual scenes from fMRI BOLD signal with accuracy in semantic content, spatial layout, and depth (Takagi & Nishimoto, 2023)</div>
       <div class="fi"><div class="fid fdy"></div>Individual neural signatures are stable enough to serve as fingerprints — enabling per-subject decoder training</div>
       <div class="fi"><div class="fid fdy"></div>Non-invasive semantic decoding from fMRI demonstrated — UT Austin recovered continuous language from brain recordings without implants or speech</div>
-      <div class="fi"><div class="fid fdy"></div>Live full-brain neural imaging demonstrated in living biological tissue at high spatial accuracy (MIT Picower Institute; UCLA International Brain Laboratory)</div>
+      <div class="fi"><div class="fid fdy"></div>Brain-wide recordings of 621,733 neurons across 279 brain areas in 139 mice (International Brain Laboratory, Nature 2025)</div>
     </div>
     <div class="fn">
       <div class="feas-h fhn">Where the Engineering Stops</div>
       <div class="fi"><div class="fid fdn"></div>Temporal mismatch — real-time fusion across the EEG-to-fMRI gap remains an unsolved systems engineering problem</div>
-      <div class="fi"><div class="fid fdn"></div>Signal-to-noise — brain magnetic fields at 10⁻¹³ T require extreme shielding infrastructure not yet deployable in compact form</div>
+      <div class="fi"><div class="fid fdn"></div>MEG and MRI cannot share a room — brain magnetic fields at 10⁻¹³ T need shielding that a 3 T magnet rules out</div>
+      <div class="fi"><div class="fid fdn"></div>Three heads cannot share one magnet — a clinical bore is 60–70 cm wide; NeuroSect uses three linked scanners</div>
       <div class="fi"><div class="fid fdn"></div>Predictive state decoding requires training data for future-oriented neural activity — no such dataset currently exists</div>
       <div class="fi"><div class="fid fdn"></div>The biological premise — genetically engineered quantum-thinking humans — is science fiction, not engineering</div>
       <div class="fi"><div class="fid fdn"></div>Raising humans in controlled environments for continuous cognitive use is impermissible under any current ethical framework</div>

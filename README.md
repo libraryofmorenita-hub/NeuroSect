@@ -21,16 +21,21 @@ Neurosect is not primarily a neuroscience project. It is a **signal fusion probl
 
 ### The Temporal Mismatch Problem
 
-| Modality | Temporal Resolution | Spatial Resolution | Raw Throughput |
-|---|---|---|---|
-| EEG | ~1ms · 1 kHz sampling | Low (scalp-surface) | 6.1 MB/s |
-| MEG | ~1ms · SQUID sensors | Medium (source-localised) | 9.8 MB/s |
-| PPG | ~8ms · 125 Hz | Systemic (cardiovascular) | <1 KB/s |
-| fMRI | 1–2 seconds (BOLD) | High (~1–2 mm³) | 200–400 MB/s |
+Every stream follows one formula: **rate = channels × sample rate × bytes per sample**. Rates below are derived, not measured.
 
-**Total sustained throughput: ~210–420 MB/s**
+| Stream | Channels | Sample rate | Bytes/sample | Per head | Three heads |
+|---|---|---|---|---|---|
+| fMRI, raw k-space | 32–64 coil elements | 416 k complex samples/s during readout (~60% duty) | 8 | 64–128 MB/s | 190–380 MB/s |
+| fMRI, reconstructed | 104 × 104 × 72 voxels (2 mm) | 1–2 volumes/s | 2 | 1.6–3.1 MB/s | 4.7–9.3 MB/s |
+| EEG inside the scanner | 256 | 5 kHz | 4 | 5.1 MB/s | 15.4 MB/s |
+| EEG after artifact removal | 256 | 1 kHz | 3 | 0.77 MB/s | 2.3 MB/s |
+| PPG | 2 (red, infrared) | 125 Hz | 3 | 0.75 kB/s | 2.3 kB/s |
+| MEG (separate session) | 306 | 1 kHz | 4 | 1.2 MB/s | 3.7 MB/s |
+| Decoder output | 768-number embedding | 1–10/s | 4 | 3–31 kB/s | 9–92 kB/s |
 
-EEG and MEG operate at the millisecond scale. fMRI operates at the second scale. A three-order-of-magnitude difference in temporal resolution. Any fusion system that does not account for this at the data acquisition layer will produce corrupted cross-modal correlations regardless of decoder quality downstream.
+**Three heads: ~205–395 MB/s at the sensors, ~7–12 MB/s after reconstruction, under 0.1 MB/s after decoding.** EEG samples at 5 kHz inside the scanner so the gradient artifact can be subtracted (Allen et al., 2000). MEG is left out of the live totals because it cannot record inside an MRI magnet.
+
+EEG and MEG operate at the millisecond scale. fMRI operates at the second scale. A three-order-of-magnitude difference in temporal resolution, and the BOLD response itself arrives 4–6 seconds after the neural event. That lag is physiology: a faster scanner samples it more finely but cannot remove it. Any fusion system that does not account for this at the data acquisition layer will produce corrupted cross-modal correlations regardless of decoder quality downstream.
 
 ---
 
@@ -63,12 +68,12 @@ Three precogs are housed in a shared bio-support tank containing a nutrient and 
 
 ### Sealed Neuro-Interface Helmet
 
-Each precog's head is enclosed in a sealed neuro-interface helmet containing a coupling fluid engineered to be:
+Each precog's head is enclosed in a sealed neuro-interface helmet filled with **degassed, deionized heavy water (D₂O)**, which is:
 
 - **Degassed** — no bubble artifacts
-- **Proton-poor** — contributes no competing MRI signal
+- **Proton-free** — deuterium gives no proton MRI signal
 - **Electrically insulating** — does not interfere with EEG signal
-- **Acoustically matched** — optimises tFUS propagation and precision
+- **Acoustically matched** — carries ultrasound almost exactly like water, unlike fluorinated fluids, which are MRI-invisible but carry sound far slower
 
 A ring of small tFUS transducers surrounds each head inside the helmet, delivering focused ultrasound waves through the coupling fluid to the skull — activating the engineered neurons and pushing each brain into the synchronised state required for predictive cognition.
 
@@ -82,7 +87,7 @@ EEG and PPG sensor cables pass through a sealed opening in the helmet, then thro
 
 ### fMRI — Spatial Foundation
 
-fMRI maps neuron activation via the BOLD (Blood Oxygen Level Dependent) haemodynamic response — measurable changes in MRI signal intensity at sites of neural activation. Spatial resolution: ~1–2 mm³. Each helmet contains its own head-specific receiver coil. A single high-field magnet images all three precogs simultaneously while the proton-poor coupling fluid contributes no competing MRI signal.
+fMRI maps neuron activation via the BOLD (Blood Oxygen Level Dependent) haemodynamic response — measurable changes in MRI signal intensity at sites of neural activation. Spatial resolution: ~1–2 mm³. Each helmet contains its own head-specific receiver coil. Three heads cannot share one magnet's imaging volume (a clinical bore is 60–70 cm wide), so each precog lies in their own scanner and the three scanners share one clock, as in hyperscanning studies (Montague et al., 2002).
 
 ### EEG — Temporal Resolution
 
@@ -90,7 +95,7 @@ Captures electrical summation of neuron firing at millisecond resolution. Skull 
 
 ### MEG — Temporal + Spatial
 
-Reads magnetic fields produced by neural activation currents using SQUID sensors. Magnetic fields pass through the skull without distortion, giving MEG superior spatial resolution compared to EEG while maintaining the same millisecond temporal precision. NeuroSect uses EEG and MEG together because they capture the same neural event from different physical angles.
+Reads magnetic fields produced by neural activation currents using SQUID sensors. Magnetic fields pass through the skull without distortion, giving MEG superior spatial resolution compared to EEG while maintaining the same millisecond temporal precision. **MEG cannot record inside an MRI magnet.** Its SQUID sensors read fields near 10⁻¹³ T and need a magnetically shielded room; a 3 T magnet is about 13 orders of magnitude stronger. The only combined MEG-MRI systems use ultra-low-field MRI (Vesanen et al., 2013), far too weak for BOLD fMRI. NeuroSect records MEG in separate calibration sessions; inside the scanner, EEG carries the millisecond timing.
 
 ### PPG — Physiological Confirmation
 
@@ -102,7 +107,7 @@ Measures heart rate, heart rate variability, and pulse waveform morphology — r
 
 ### Stage 0 — Subject-Specific Calibration
 
-The system is trained continuously on each precog from birth. By operational maturity, individual decoders map neural signatures with precision that far exceeds what any single training session could achieve. Current semantic decoders require approximately 16 hours of individual training data (Tang et al., 2023). A near-future protocol using spoken word decoding and passive resting state fingerprinting could compress this to under 15 minutes.
+The system is trained continuously on each precog from birth. By operational maturity, individual decoders map neural signatures with precision that far exceeds what any single training session could achieve. Current semantic decoders require approximately 16 hours of individual training data (Tang et al., 2023). Shared-subject models already cut new-subject training to about one hour, for language (Tang & Huth, 2025) and for images (MindEye2, Scotti et al., 2024).
 
 ### Stage 1 — Signal Separator
 
@@ -142,6 +147,8 @@ Where:
 |ψ⟩ = composite neural state vector from all three decoded streams
 |φᵢ⟩ = learned basis vector for the i-th candidate event category
 ```
+
+The math is one matrix-vector product: scoring 1,000 candidate events with 768-number vectors takes about 0.8 million multiply-adds, under a millisecond on a laptop. No quantum hardware is needed; the quantum framing (Humr, Canan & Demir, 2025) models human judgment, not a processor.
 
 **Output:** The highest-probability candidate sent to the Image Synthesizer. Scientists receive a ranked text feed of the top fifteen alternative futures — similar outcomes with small detail differences, and futures that diverge entirely — preserving full probability landscape visibility.
 
@@ -192,7 +199,7 @@ sequenceDiagram
 | GPU Inference | Parallel AI decoders | Per-modality latent vector computation |
 | Interconnect | PCIe Gen 4 / NVLink | FPGA-GPU high-bandwidth bridge |
 
-Latent compression reduces bandwidth from ~400 MB/s (raw) to ~10 MB/s (encoded) — enabling local inference rather than datacenter uplink.
+Image reconstruction at each scanner reduces ~205–395 MB/s of raw k-space to ~7–12 MB/s of images and EEG, and the decoders reduce that to under 0.1 MB/s of embeddings — so inference runs locally and the network is never the bottleneck. The real wait is the 4–6 second BOLD lag.
 
 ---
 
@@ -204,12 +211,15 @@ Latent compression reduces bandwidth from ~400 MB/s (raw) to ~10 MB/s (encoded) 
 - Stable Diffusion reconstructs visual scenes from fMRI BOLD signal with accuracy in semantic content, spatial layout, and depth (Takagi & Nishimoto, 2023)
 - Individual neural signatures are stable enough to serve as fingerprints for decoder training
 - Non-invasive semantic decoding from fMRI demonstrated without implants or speech (Tang et al., Nature Neuroscience 2023)
-- Live full-brain neural imaging demonstrated in living biological tissue (MIT Picower Institute; UCLA International Brain Laboratory)
+- Brain-wide recordings of 621,733 neurons across 279 brain areas in 139 mice (International Brain Laboratory, Nature 2025)
+- Simultaneous fMRI across linked scanners (hyperscanning, Montague et al., 2002)
 
 ### Where the Engineering Stops
 
 - **Temporal mismatch:** Real-time fusion across the EEG-to-fMRI gap remains unsolved
-- **Signal-to-noise:** Femtotesla-scale field detection requires infrastructure not yet deployable in compact form
+- **MEG and MRI cannot share a room:** femtotesla-scale detection needs shielding that a 3 T magnet rules out
+- **One magnet cannot hold three heads:** NeuroSect uses three scanners on one clock
+- **The BOLD lag:** blood flow answers neural activity 4–6 s late, and no scanner removes that
 - **Predictive state decoding:** No training data exists for future-oriented neural activity
 - **The biological premise:** Genetically engineered quantum-thinking humans are science fiction
 - **Ethical limits:** Raising humans for continuous cognitive use is impermissible under any current ethical framework
@@ -237,31 +247,16 @@ Scanning three generations of the same family simultaneously could reveal how ne
 ```
 neurosect/
 ├── README.md
-├── TECH_STACK.md
-├── paper/
-│   └── neurosect_paper.pdf          # Full research paper
-├── presentation/
-│   └── neurosect_slides.pdf         # Presentation slides
-├── architecture/
-│   ├── pipeline_overview.md
-│   ├── sync_arbiter_design.md
-│   └── buffer_management.md
-├── signal_processing/
-│   ├── eeg_decoder/
-│   ├── fmri_decoder/
-│   ├── meg_decoder/
-│   └── ppg_decoder/
-├── consensus_engine/
-│   ├── bayesian_fusion.py
-│   ├── quantum_probability.py
-│   └── minority_report_flag.py
-├── diagrams/
-│   ├── temporal_mismatch_chart.png
-│   ├── pipeline_flow.mermaid
-│   └── operational_environment.png  # Neurosect room illustration
-└── site/
-    └── index.html                   # Research microsite
+├── index.html                 # Research microsite
+├── nuerosectimage.png         # Operational environment illustration
+└── neurosect-sim/             # Simulation (digital twin) of the decoding pipeline
+    ├── config/config.yaml
+    ├── data/                  # NSD download and fMRI preprocessing
+    ├── evaluation/metrics.py
+    └── neurosect/             # Stages 0–4: calibration, separator, decoder, synthesizer, consensus
 ```
+
+The paper (v1.1, with corrected citations, a data-rate budget and the physical limits) and the slides are kept with the authors.
 
 ---
 
@@ -271,8 +266,13 @@ neurosect/
 - Takagi & Nishimoto (2023). Improving visual image reconstruction from human brain activity using latent diffusion models. *arXiv:2306.11536*
 - Ozcelik & VanRullen (2023). Natural scene reconstruction from fMRI signals using generative latent diffusion. *Scientific Reports* 13, 15666.
 - Humr, Canan & Demir (2025). A Quantum Probability Approach to Improving Human-AI Decision Making. *Entropy* 27(2), 152.
-- MIT Picower Institute (2024). Livestreaming the Brain.
-- UCLA Health (2024). Complete brain activity map revealed for the first time in mice.
+- MIT Picower Institute (March 15, 2024). Livestreaming the Brain.
+- International Brain Laboratory et al. (2025). A brain-wide map of neural activity during complex behaviour. *Nature* 645, 177–191.
+- Montague et al. (2002). Hyperscanning: simultaneous fMRI during linked social interactions. *NeuroImage* 16, 1159–1164.
+- Vesanen et al. (2013). Hybrid ultra-low-field MRI and magnetoencephalography system. *Magnetic Resonance in Medicine* 69, 1795–1804.
+- Allen, Josephs & Turner (2000). A method for removing imaging artifact from continuous EEG recorded during functional MRI. *NeuroImage* 12, 230–239.
+- Tang & Huth (2025). Semantic language decoding across participants and stimulus modalities. *Current Biology* 35.
+- Scotti et al. (2024). MindEye2: shared-subject models enable fMRI-to-image with 1 hour of data. *arXiv:2403.11207*.
 
 ---
 
